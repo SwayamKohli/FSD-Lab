@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home | Amity Noida</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            padding: 2rem;
+            background: linear-gradient(135deg, #e3f2fd 0%, #ffffff 50%, #fff9e6 100%);
+            margin: 0;
+            line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -15%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(43, 115, 209, 0.15), transparent);
+            border-radius: 50%;
+            animation: float 12s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            50% {
+                transform: translate(30px, -30px);
+            }
+        }
+
+        h2 {
+            background: linear-gradient(135deg, #1e5aa8, #2b73d1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            font-weight: 800;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero {
+            position: relative;
+            height: 280px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 32px rgba(30, 90, 168, 0.2);
+            animation: scaleIn 1s ease-out;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .hero:hover img {
+            transform: scale(1.08);
+        }
+
+        .overlay-text {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(26, 35, 50, 0.95), rgba(26, 35, 50, 0.7), transparent);
+            color: white;
+            padding: 2rem;
+            animation: slideUp 1s ease-out 0.3s both;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .overlay-text h2 {
+            color: #ffd54f;
+            background: none;
+            -webkit-text-fill-color: #ffd54f;
+            margin-bottom: 0.5rem;
+            font-size: 1.8rem;
+        }
+
+        .overlay-text p {
+            font-size: 1rem;
+            color: #e2e8f0;
+        }
+
+        .content-section {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(30, 90, 168, 0.1);
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .content-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #1e5aa8, #ffc107, #2b73d1);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+
+            0%,
+            100% {
+                opacity: 0.5;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .content-section p {
+            color: #4a5568;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+            font-size: 0.98rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #1e5aa8, #2b73d1);
+            color: white;
+            padding: 0.8rem 2rem;
+            text-decoration: none;
+            border-radius: 10px;
+            margin-top: 1rem;
+            font-weight: 600;
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 16px rgba(30, 90, 168, 0.3);
+            border: 2px solid transparent;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ffc107, #ffd54f);
+            transition: left 0.4s ease;
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            left: 0;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(255, 193, 7, 0.4);
+            border-color: rgba(255, 193, 7, 0.5);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 1.5rem 1rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 4px 12px rgba(30, 90, 168, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            animation: popIn 0.6s ease-out both;
+        }
+
+        .stat-item:nth-child(1) {
+            animation-delay: 0.5s;
+        }
+
+        .stat-item:nth-child(2) {
+            animation-delay: 0.6s;
+        }
+
+        .stat-item:nth-child(3) {
+            animation-delay: 0.7s;
+        }
+
+        .stat-item:nth-child(4) {
+            animation-delay: 0.8s;
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .stat-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #1e5aa8, #ffc107);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .stat-item:hover::before {
+            transform: scaleX(1);
+        }
+
+        .stat-item:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 12px 28px rgba(30, 90, 168, 0.2);
+            border-color: rgba(255, 193, 7, 0.4);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1e5aa8, #2b73d1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.3rem;
+            transition: transform 0.3s ease;
+            display: inline-block;
+        }
+
+        .stat-item:hover .stat-value {
+            transform: scale(1.15);
+        }
+
+        .stat-label {
+            color: #4a5568;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1.5rem;
+            }
+
+            .hero {
+                height: 200px;
+            }
+
+            h2 {
+                font-size: 1.6rem;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="hero">
+        <img src="../Media/slider1.jpg" alt="Amity Campus">
+        <div class="overlay-text">
+            <h2>Opportunity for Your Future</h2>
+            <p>A pioneer in higher education in Delhi NCR</p>
+        </div>
+    </div>
+
+    <div class="content-section">
+        <h2>Welcome to Amity University</h2>
+        <p>As India's top-ranked private, non-profit university, Amity is renowned for its academic rigour and
+            UGC-recognized programs. We are a pioneer in learning, innovation, and leadership, shaping the future of
+            education.</p>
+        <p>Amity believes in nurturing future leaders who are not only experts in their fields but also compassionate
+            individuals, guided by strong values and ethics.</p>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-value">15K+</div>
+                <div class="stat-label">Research Publications</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">500+</div>
+                <div class="stat-label">Books</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">400+</div>
+                <div class="stat-label">Govt. Projects</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">100+</div>
+                <div class="stat-label">Patents</div>
+            </div>
+        </div>
+
+        <a href="../forms/admission_form.html" class="btn">Apply for Admission</a>
+    </div>
+</body>
+
+</html>
