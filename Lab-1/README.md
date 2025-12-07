@@ -18,14 +18,59 @@ Design a responsive and visually structured homepage for **Amity University Noid
 - **Local asset management** (`Media/` folder for images and logo)
 
 ## Design Highlights
-- **Color Scheme**:  
-  - Primary: `#e31b23` (Amity red)  
-  - Background: `#f8f9fa` (off-white)  
-  - Text: `#2c3e50` (dark charcoal)  
-  → Avoids basic colors like blue, purple, or neon tones.
-- **Typography**: Google Fonts – *Inter* (clean, modern, highly readable)
-- **Layout**: Semantic, accessible, and modular—each section is a standalone HTML file
-- **UI Elements**: Subtle shadows, rounded corners, focus states, and visual hierarchy
+- **Color Scheme**:
+  - **Primary Colors**:
+    - Deep Blue: `#1e5aa8`, `#2b73d1` (aligned with Amity’s brand identity)
+    - Golden Yellow: `#ffc107`, `#ffd54f` (complementary to the university logo)
+  - **Background**:
+    - Gradient base: `linear-gradient(135deg, #e3f2fd 0%, #ffffff 50%, #fff9e6 100%)`
+    - Light tones: `#f5f7fa`, `#e3f2fd`
+  - **Text**:
+    - Primary: `#1a2332` (deep charcoal)
+    - Secondary: `#4a5568` (medium gray)
+  - **Accent Effects**:
+    - Glassmorphic surfaces using `rgba(255, 255, 255, 0.75)` with backdrop blur
+    - No purple or neon tones—strict blue–yellow palette
+
+- **Typography**:
+  - Google Fonts – *Inter*  
+    - Weights: 400, 500, 600, 700, 800  
+  - Clean, modern, highly readable with weight-based hierarchy
+  - Headers use bold blue-to-blue gradient transitions for enhanced visual impact
+
+- **Layout & Structure**:
+  - Semantic HTML with modular design (each section in its own standalone file)
+  - Modern iframe-based navigation for seamless content transitions
+  - Fully responsive, mobile-first layout strategy
+
+- **Visual Effects & Animations**:
+  - Glassmorphism throughout using `backdrop-filter: blur(12px)`
+  - Animated backgrounds with floating gradient shapes using pulse and float keyframes
+  - Micro-interactions:
+    - Smooth hover transitions using scale, translate, and color shifts
+    - Sequential fade-in animations for staggered content reveal
+    - Icon rotations and button gradient transitions
+
+- **Enhanced UI Elements**:
+  - Cards with shimmer effects and colored accent bars
+  - Gradient borders with animated color transitions
+  - Elevated hover shadows with blue/yellow tints
+  - Rounded corners (12px–24px) for a contemporary look
+  - Focus states with glowing blue outlines and uplift effects
+
+- **Interactive Components**:
+  - Sidebar navigation with sliding color bars and icon animations
+  - Buttons featuring gradient backgrounds with blue→yellow hover inversion
+  - Form fields with floating labels, focus glow, and lift-on-interaction behavior
+  - Gallery with auto-playing slideshow, progress dots, and glassmorphic controls
+  - Statistics cards with pop-in animations, hover scaling, and gradient numeric styles
+
+- **Accessibility & UX**:
+  - Clear visual hierarchy across headers, text blocks, and interactive UI
+  - Uniform hover feedback for consistent interaction cues
+  - Staggered loading animations to avoid overwhelming the user
+  - Color contrast meets WCAG compliance for readability and accessibility
+
 
 ## File Structure
 ```
