@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lab 5: jQuery Animation, Chaining & Event Delegation</title>
+  <style>
+    :root {
+      --bg: #f9f6f0;
+      --text: #2a2620;
+      --primary: #5d4a66;     
+      --accent1: #a79277;      
+      --accent2: #d0b8a8;      
+      --accent3: #7a9e7e;      
+      --light: #f2efe9;
+      --shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 2rem;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    h1 {
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      padding: 0.65rem 1.2rem;
+      background: var(--accent1);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: opacity 0.2s;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    .btn-primary { background: var(--primary); }
+    .btn-warning { background: var(--accent2); }
+    .btn-success { background: var(--accent3); }
+
+    /* Animated Box */
+    #animated-box {
+      width: 120px;
+      height: 120px;
+      background: var(--accent1);
+      border-radius: 8px;
+      position: relative;
+      margin: 0 auto 2rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      cursor: move;
+    }
+
+    /* Info Panel */
+    .info-panel {
+      background: var(--light);
+      padding: 1.2rem;
+      border-radius: 8px;
+      margin-top: 1.5rem;
+      font-size: 0.95rem;
+      border-left: 4px solid var(--primary);
+    }
+
+    /* Dynamic Elements Container */
+    #dynamic-section {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px dashed #ccc;
+    }
+
+    .dynamic-item {
+      display: inline-block;
+      width: 60px;
+      height: 60px;
+      margin: 0.5rem;
+      background: var(--accent3);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .dynamic-item:hover {
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Lab 5: jQuery Animation & Chaining</h1>
+      <p>Demonstrates <code>.animate()</code>, <code>.stop()</code>, method chaining, and <code>.on()</code> event delegation.</p>
+    </header>
+
+    <div class="controls">
+      <button id="move-right" class="btn btn-primary">→ Move Right</button>
+      <button id="move-left" class="btn">← Move Left</button>
+      <button id="bounce" class="btn">Bounce</button>
+      <button id="stop-anim" class="btn btn-warning">■ Stop Animation</button>
+      <button id="reset-pos" class="btn">↺ Reset</button>
+    </div>
+
+    <div id="animated-box">Drag Me!</div>
+
+    <div class="info-panel">
+      <strong>Interactive Features:</strong>
+      <ul style="margin-top: 0.5rem; padding-left: 1.2rem;">
+        <li>Click buttons to animate the box</li>
+        <li>Click the box to trigger a chained color + size animation</li>
+        <li>Use "Stop" to halt any running animation</li>
+        <li>Click "Add Item" to inject new elements — they respond via <code>.on()</code> delegation!</li>
+      </ul>
+    </div>
+
+    <div class="controls" style="justify-content: center; margin-top: 2rem;">
+      <button id="add-item" class="btn btn-success">+ Add Animated Item</button>
+    </div>
+
+    <div id="dynamic-section">
+      <p>Click any square below (even newly added ones):</p>
+      <div id="items-container"></div>
+    </div>
+  </div>
+
+  <!-- Local jQuery -->
+  <script src="jquery-3.7.1.min.js"></script>
+  <script>
+    $(document).ready(function () {
+      const $box = $('#animated-box');
+      const containerWidth = $('.container').width();
+
+      // 1. ANIMATE + CHAINING + STOP
+      $('#move-right').on('click', function () {
+        $box.stop().animate({ left: '+=200px' }, 800)
+             .animate({ top: '+=20px' }, 400)
+             .animate({ top: '-=20px' }, 400); // Chained animations
+      });
+
+      $('#move-left').on('click', function () {
+        $box.stop().animate({ left: '-=200px' }, 800);
+      });
+
+      $('#bounce').on('click', function () {
+        $box.stop()
+           .animate({ top: '+=30px' }, 200)
+           .animate({ top: '-=30px' }, 200)
+           .animate({ top: '+=20px' }, 200)
+           .animate({ top: '-=20px' }, 200);
+      });
+
+      $('#stop-anim').on('click', function () {
+        $box.stop(true, true); // Clear queue, jump to end
+      });
+
+      $('#reset-pos').on('click', function () {
+        $box.stop().animate({ left: 0, top: 0 }, 600);
+      });
+
+      // Click on box → chained animate + css + fadeIn (even though visible)
+      $box.on('click', function () {
+        $(this)
+          .animate({ width: '150px', height: '150px' }, 500)
+          .css('background-color', '#7a9e7e') // Immediate style change
+          .animate({ borderRadius: '50%' }, 500)
+          .fadeIn(300); // Chaining non-animation method
+      });
+
+      // EVENT DELEGATION WITH .on()
+      $('#add-item').on('click', function () {
+        const id = Date.now();
+        $('#items-container').append(
+          `<div class="dynamic-item" data-id="${id}">${id.toString().slice(-2)}</div>`
+        );
+      });
+
+      // Delegate click to dynamically added items
+      $('#items-container').on('click', '.dynamic-item', function () {
+        const $item = $(this);
+        $item
+          .stop()
+          .animate({ 
+            width: '80px',
+            height: '80px',
+            opacity: 0.7
+          }, 300)
+          .animate({
+            width: '60px',
+            height: '60px',
+            opacity: 1
+          }, 300)
+          .css('background-color', '#5d4a66');
+      });
+    });
+  </script>
+</body>
+</html>
