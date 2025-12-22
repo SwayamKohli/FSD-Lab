@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Lab 4: Comprehensive jQuery DOM Events</title>
+  <title>Lab 4: Comprehensive jQuery DOM Events (CDN)</title>
   <style>
     :root {
       --bg: #fcfcfc;
       --text: #1a1a1a;
-      --primary: #4a6b5f;    
-      --light: #e8f0ee;       
-      --accent-hover: #a3c9b7;
-      --accent-active: #d4e8df;
-      --error: #c95a49;      
+      --primary: #4a6b5f;     /* Deep teal */
+      --light: #e8f0ee;       /* Pale mint */
+      --accent-hover: #a3c9b7;/* Soft green */
+      --accent-active: #d4e8df;/* Light jade */
+      --error: #c95a49;       /* Terracotta */
       --shadow: 0 3px 10px rgba(0,0,0,0.07);
     }
 
@@ -140,8 +140,8 @@
 <body>
   <div class="container">
     <header>
-      <h1>Lab 4: jQuery DOM Events Demo</h1>
-      <p>Interact with elements below to trigger events. Real-time logs appear in the monitor.</p>
+      <h1>Lab 4: jQuery DOM Events Demo (CDN)</h1>
+      <p>Interact to trigger mouse, keyboard, form & window events. Logs appear in real time.</p>
     </header>
 
     <div class="event-log" id="log">Event log will appear here...</div>
@@ -190,90 +190,91 @@
     </div>
   </div>
 
-  <!-- Local jQuery -->
-  <script src="jquery-3.7.1.min.js"></script>
+  <!-- jQuery 1.12.4 from CDN (last 1.x version for full event support) -->
+  <script src="https://code.jquery.com/jquery-1.12.4.min.js"
+          integrity="sha256-ZosEbRLbNQzLpnKIkEdrPv7lOy9C27hHQ+Xp8a4MxAQ="
+          crossorigin="anonymous"></script>
+  
   <script>
     $(document).ready(function () {
-      let log = $('#log');
-      const maxLogs = 8;
+      var log = $('#log');
+      var maxLogs = 8;
 
       function addLog(message) {
-        const timestamp = new Date().toLocaleTimeString();
-        const entry = `[${timestamp}] ${message}`;
-        log.text(log.text() ? log.text() + '\n' + entry : entry);
+        var timestamp = new Date().toLocaleTimeString();
+        var entry = '[' + timestamp + '] ' + message;
+        var current = log.text();
+        log.text(current ? current + '\n' + entry : entry);
         // Keep only last N lines
-        const lines = log.text().split('\n');
+        var lines = log.text().split('\n');
         if (lines.length > maxLogs) {
           log.text(lines.slice(-maxLogs).join('\n'));
         }
       }
 
       // ===== MOUSE EVENTS =====
-      const $mouseBox = $('#mouse-box');
-      $mouseBox.click(() => addLog('Mouse: click'));
-      $mouseBox.dblclick(() => addLog('Mouse: dblclick'));
-      $mouseBox.mouseenter(() => {
-        $mouseBox.css('background', '#a3c9b7');
+      var $mouseBox = $('#mouse-box');
+      $mouseBox.click(function() { addLog('Mouse: click'); });
+      $mouseBox.dblclick(function() { addLog('Mouse: dblclick'); });
+      $mouseBox.mouseenter(function() {
+        $(this).css('background', '#a3c9b7');
         addLog('Mouse: mouseenter');
       });
-      $mouseBox.mouseleave(() => {
-        $mouseBox.css('background', '#e8f0ee');
+      $mouseBox.mouseleave(function() {
+        $(this).css('background', '#e8f0ee');
         addLog('Mouse: mouseleave');
       });
 
       // ===== KEYBOARD EVENTS =====
-      const $input = $('#keyboard-input');
-      $input.keydown(() => addLog('Keyboard: keydown'));
-      $input.keypress(() => addLog('Keyboard: keypress'));
-      $input.keyup(() => addLog('Keyboard: keyup'));
+      var $input = $('#keyboard-input');
+      $input.keydown(function() { addLog('Keyboard: keydown'); });
+      $input.keypress(function() { addLog('Keyboard: keypress'); });
+      $input.keyup(function() { addLog('Keyboard: keyup'); });
 
       // ===== FORM EVENTS =====
-      $('#demo-form').submit(function (e) {
+      $('#demo-form').submit(function(e) {
         e.preventDefault();
         addLog('Form: submit (prevented)');
       });
 
-      $('#select-option').change(() => {
-        const val = $('#select-option').val();
-        addLog(`Form: change → selected "${val || 'none'}"`);
+      $('#select-option').change(function() {
+        var val = $(this).val();
+        addLog('Form: change → selected "' + (val || 'none') + '"');
       });
 
       $('#text-area')
-        .focus(() => {
-          addLog('Form: focus');
-        })
-        .blur(() => {
-          addLog('Form: blur');
-        });
+        .focus(function() { addLog('Form: focus'); })
+        .blur(function() { addLog('Form: blur'); });
 
       // ===== WINDOW EVENTS =====
-      $(window).load(() => addLog('Window: load (simulated on DOM ready)'));
+      $(window).load(function() {
+        addLog('Window: load');
+      });
 
-      let resizeTimer;
-      $(window).resize(() => {
+      var resizeTimer;
+      $(window).resize(function() {
         clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(() => {
-          const w = $(window).width();
-          const h = $(window).height();
-          $('#window-info').text(`Resized → ${w}×${h}px`);
-          addLog(`Window: resize → ${w}×${h}`);
+        resizeTimer = setTimeout(function() {
+          var w = $(window).width();
+          var h = $(window).height();
+          $('#window-info').text('Resized → ' + w + '×' + h + 'px');
+          addLog('Window: resize → ' + w + '×' + h);
         }, 150);
       });
 
-      $(window).scroll(() => {
-        const scrollTop = $(window).scrollTop();
+      $(window).scroll(function() {
+        var scrollTop = $(window).scrollTop();
         if (scrollTop > 100) {
-          $('#window-info').text(`Scrolled: ${scrollTop}px`);
-          addLog(`Window: scroll → ${scrollTop}px`);
+          $('#window-info').text('Scrolled: ' + scrollTop + 'px');
+          addLog('Window: scroll → ' + scrollTop + 'px');
         }
       });
 
-      addLog('Window: load (triggered on DOM ready)');
-
-      $(window).on('beforeunload', function () {
+      // Use beforeunload (modern substitute for unload)
+      $(window).on('beforeunload', function() {
         addLog('Window: beforeunload (page closing)');
-        // Note: browsers block custom messages in modern implementations
-        return null;
+        // Browsers suppress custom messages, but event is logged in console
+        return undefined;
       });
     });
   </script>
