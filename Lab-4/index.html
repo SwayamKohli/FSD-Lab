@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lab 4: Comprehensive jQuery DOM Events</title>
+  <style>
+    :root {
+      --bg: #fcfcfc;
+      --text: #1a1a1a;
+      --primary: #4a6b5f;    
+      --light: #e8f0ee;       
+      --accent-hover: #a3c9b7;
+      --accent-active: #d4e8df;
+      --error: #c95a49;      
+      --shadow: 0 3px 10px rgba(0,0,0,0.07);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 1.5rem;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    h1 {
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .event-log {
+      background: white;
+      border-left: 4px solid var(--primary);
+      padding: 1rem;
+      margin: 1.5rem 0;
+      border-radius: 0 6px 6px 0;
+      box-shadow: var(--shadow);
+      min-height: 60px;
+      font-family: monospace;
+      font-size: 0.95rem;
+      white-space: pre-wrap;
+    }
+
+    .event-group {
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px dashed #ddd;
+    }
+
+    .event-group:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .group-title {
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+    }
+
+    /* Mouse Box */
+    #mouse-box {
+      width: 150px;
+      height: 150px;
+      background: var(--light);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    /* Form Elements */
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-weight: 500;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.6rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-family: inherit;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--accent-active);
+    }
+
+    button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    /* Window Info */
+    #window-info {
+      background: var(--light);
+      padding: 0.8rem;
+      border-radius: 6px;
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Lab 4: jQuery DOM Events Demo</h1>
+      <p>Interact with elements below to trigger events. Real-time logs appear in the monitor.</p>
+    </header>
+
+    <div class="event-log" id="log">Event log will appear here...</div>
+
+    <!-- Mouse Events -->
+    <div class="event-group">
+      <div class="group-title">🖱️ Mouse Events</div>
+      <div id="mouse-box">Hover, Click, or Double-Click Me</div>
+    </div>
+
+    <!-- Keyboard Events -->
+    <div class="event-group">
+      <div class="group-title">⌨️ Keyboard Events</div>
+      <div class="form-group">
+        <label for="keyboard-input">Type in this field:</label>
+        <input type="text" id="keyboard-input" placeholder="Press any key..." />
+      </div>
+    </div>
+
+    <!-- Form Events -->
+    <div class="event-group">
+      <div class="group-title">📋 Form Events</div>
+      <form id="demo-form">
+        <div class="form-group">
+          <label for="select-option">Select an option:</label>
+          <select id="select-option">
+            <option value="">-- Choose --</option>
+            <option value="ug">Undergraduate</option>
+            <option value="pg">Postgraduate</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="text-area">Message (focus/blur):</label>
+          <textarea id="text-area" rows="2" placeholder="Click to focus, click outside to blur"></textarea>
+        </div>
+        <button type="submit">Submit Form</button>
+      </form>
+    </div>
+
+    <!-- Window Events -->
+    <div class="event-group">
+      <div class="group-title">🌐 Window Events</div>
+      <div id="window-info">
+        Resize or scroll the window to see updates.
+      </div>
+    </div>
+  </div>
+
+  <!-- Local jQuery -->
+  <script src="jquery-3.7.1.min.js"></script>
+  <script>
+    $(document).ready(function () {
+      let log = $('#log');
+      const maxLogs = 8;
+
+      function addLog(message) {
+        const timestamp = new Date().toLocaleTimeString();
+        const entry = `[${timestamp}] ${message}`;
+        log.text(log.text() ? log.text() + '\n' + entry : entry);
+        // Keep only last N lines
+        const lines = log.text().split('\n');
+        if (lines.length > maxLogs) {
+          log.text(lines.slice(-maxLogs).join('\n'));
+        }
+      }
+
+      // ===== MOUSE EVENTS =====
+      const $mouseBox = $('#mouse-box');
+      $mouseBox.click(() => addLog('Mouse: click'));
+      $mouseBox.dblclick(() => addLog('Mouse: dblclick'));
+      $mouseBox.mouseenter(() => {
+        $mouseBox.css('background', '#a3c9b7');
+        addLog('Mouse: mouseenter');
+      });
+      $mouseBox.mouseleave(() => {
+        $mouseBox.css('background', '#e8f0ee');
+        addLog('Mouse: mouseleave');
+      });
+
+      // ===== KEYBOARD EVENTS =====
+      const $input = $('#keyboard-input');
+      $input.keydown(() => addLog('Keyboard: keydown'));
+      $input.keypress(() => addLog('Keyboard: keypress'));
+      $input.keyup(() => addLog('Keyboard: keyup'));
+
+      // ===== FORM EVENTS =====
+      $('#demo-form').submit(function (e) {
+        e.preventDefault();
+        addLog('Form: submit (prevented)');
+      });
+
+      $('#select-option').change(() => {
+        const val = $('#select-option').val();
+        addLog(`Form: change → selected "${val || 'none'}"`);
+      });
+
+      $('#text-area')
+        .focus(() => {
+          addLog('Form: focus');
+        })
+        .blur(() => {
+          addLog('Form: blur');
+        });
+
+      // ===== WINDOW EVENTS =====
+      $(window).load(() => addLog('Window: load (simulated on DOM ready)'));
+
+      let resizeTimer;
+      $(window).resize(() => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          const w = $(window).width();
+          const h = $(window).height();
+          $('#window-info').text(`Resized → ${w}×${h}px`);
+          addLog(`Window: resize → ${w}×${h}`);
+        }, 150);
+      });
+
+      $(window).scroll(() => {
+        const scrollTop = $(window).scrollTop();
+        if (scrollTop > 100) {
+          $('#window-info').text(`Scrolled: ${scrollTop}px`);
+          addLog(`Window: scroll → ${scrollTop}px`);
+        }
+      });
+
+      addLog('Window: load (triggered on DOM ready)');
+
+      $(window).on('beforeunload', function () {
+        addLog('Window: beforeunload (page closing)');
+        // Note: browsers block custom messages in modern implementations
+        return null;
+      });
+    });
+  </script>
+</body>
+</html>
