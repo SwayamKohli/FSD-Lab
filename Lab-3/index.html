@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lab 3: jQuery Interactions</title>
+  <!-- Local jQuery -->
+  <script src="jquery-3.7.1.min.js"></script>
+  <script>
+    $(document).ready(function () {
+      // Toggle content visibility
+      $('#toggle-btn').click(function () {
+        $('#toggle-content').toggle(400);
+      });
+
+      // Color interactions
+      const $box = $('#color-box');
+
+      $box.mouseenter(function () {
+        $(this).css('background-color', '#ffcdb2'); 
+      });
+
+      $box.mouseleave(function () {
+        $(this).css('background-color', '#adc178'); 
+      });
+
+      $box.click(function () {
+        $(this).css('background-color', '#ee0000'); 
+      });
+    });
+  </script>
+  <style>
+    :root {
+      --bg: #f9f7f0;
+      --text: #2d2b26;
+      --primary: #2c6e49;    
+      --accent1: #ffcdb2;    
+      --accent2: #adc178;    
+      --accent3: #ee0000;    
+      --shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 2rem;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    h1 {
+      font-weight: 600;
+      margin-bottom: 2rem;
+      color: var(--primary);
+    }
+
+    button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      margin-bottom: 1.5rem;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    #toggle-content {
+      display: none;
+      background: var(--accent1);
+      padding: 1.2rem;
+      border-radius: 8px;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    #color-box {
+      width: 200px;
+      height: 200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+      background: var(--accent2);
+      color: var(--text);
+      border-radius: 10px;
+      font-weight: 500;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>jQuery Interactive Demo (Lab 3)</h1>
+    
+    <button id="toggle-btn">Toggle Content</button>
+    
+    <div id="toggle-content">
+      <p>This panel appears and disappears when you click the button above.</p>
+    </div>
+
+    <div id="color-box">
+      Hover or click me to change my color!
+    </div>
+  </div>
+</body>
+</html>
