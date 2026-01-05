@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lab 6: jQuery DOM, Traversing & Content Methods</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --text: #2b2620;
+      --primary: #5a4a42;      
+      --accent1: #b8a99a;      
+      --accent2: #d4c8b5;      
+      --accent3: #8a9b68;      
+      --light: #f3f0ec;
+      --shadow: 0 3px 10px rgba(0,0,0,0.06);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 1.8rem;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    h1 {
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .panel {
+      background: white;
+      border-radius: 8px;
+      padding: 1.2rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-title {
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .btn {
+      padding: 0.55rem 1rem;
+      background: var(--accent1);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .btn:hover { opacity: 0.9; }
+    .btn-primary { background: var(--primary); }
+    .btn-success { background: var(--accent3); }
+
+    /* DOM Structure */
+    #dom-structure {
+      border: 1px dashed var(--accent2);
+      padding: 1rem;
+      border-radius: 6px;
+      background: var(--light);
+    }
+
+    .parent {
+      padding: 0.8rem;
+      background: #eae6e0;
+      margin: 0.6rem 0;
+      border-radius: 5px;
+    }
+
+    .child {
+      display: inline-block;
+      padding: 0.4rem 0.8rem;
+      margin: 0.3rem;
+      background: white;
+      border: 1px solid var(--accent2);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .child.highlight {
+      background: var(--accent3);
+      color: white;
+    }
+
+    /* Output Log */
+    .output-box {
+      background: #f9f7f4;
+      padding: 1rem;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 0.95rem;
+      min-height: 60px;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Lab 6: jQuery DOM, Traversing & Content Methods</h1>
+      <p>Click buttons to trigger methods. Observe structural changes and console/log output.</p>
+    </header>
+
+    <!-- DOM Manipulation Panel -->
+    <div class="panel">
+      <div class="panel-title">DOM Manipulation Methods</div>
+      <div class="controls">
+        <button id="btn-append" class="btn">append()</button>
+        <button id="btn-before" class="btn">before()</button>
+        <button id="btn-after" class="btn">after()</button>
+        <button id="btn-attr" class="btn btn-primary">attr() → Add Logo</button>
+      </div>
+      <div id="dom-structure">
+        <div class="parent" id="parent-1">
+          <span class="child" data-id="1">Item 1</span>
+          <span class="child" data-id="2">Item 2</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Traversing Panel -->
+    <div class="panel">
+      <div class="panel-title">Traversing Methods</div>
+      <div class="controls">
+        <button id="btn-first" class="btn">first()</button>
+        <button id="btn-next" class="btn">next()</button>
+        <button id="btn-parent" class="btn">parent()</button>
+        <button id="btn-siblings" class="btn">siblings()</button>
+        <button id="btn-children" class="btn">children()</button>
+        <button id="btn-closest" class="btn">closest()</button>
+        <button id="btn-filter" class="btn">filter() → Even IDs</button>
+        <button id="btn-each" class="btn btn-success">each() → Log All</button>
+      </div>
+      <div class="output-box" id="traverse-output">Traversing results will appear here...</div>
+    </div>
+
+    <!-- Get Content Panel -->
+    <div class="panel">
+      <div class="panel-title">Get Content Methods</div>
+      <p>Click any <strong>Item</strong> below to see its <code>html()</code> and <code>text()</code>.</p>
+      <div class="output-box" id="content-output">Click an item to display content...</div>
+    </div>
+  </div>
+
+  <!-- jQuery 1.12.4 CDN -->
+  <script src="https://code.jquery.com/jquery-1.12.4.min.js"
+          integrity="sha256-ZosEbRLbNQzLpnKIkEdrPv7lOy9C27hHQ+Xp8a4MxAQ="
+          crossorigin="anonymous"></script>
+  
+  <script>
+    $(document).ready(function () {
+      const $output = $('#traverse-output');
+      const $contentOut = $('#content-output');
+
+      // ===== DOM MANIPULATION =====
+$('#btn-append').click(function () {
+  $('#parent-1').append('<span class="child"><em>Appended!</em></span>');
+});
+
+      $('#btn-before').click(function () {
+        $('.child:first').before('<span class="child">Before</span>');
+      });
+
+      $('#btn-after').click(function () {
+        $('.child:last').after('<span class="child">After</span>');
+      });
+
+      $('#btn-attr').click(function () {
+        $('head').append('<link rel="icon" href="" />');
+        $('#btn-attr').text('Logo Added!').prop('disabled', true);
+      });
+
+      // ===== TRAVERSING =====
+      $('#btn-first').click(function () {
+        $('.child').removeClass('highlight');
+        const $first = $('.child').first();
+        $first.addClass('highlight');
+        $output.text('first(): ' + $first.text());
+      });
+
+      $('#btn-next').click(function () {
+        $('.child').removeClass('highlight');
+        const $next = $('.child:first').next();
+        if ($next.length) {
+          $next.addClass('highlight');
+          $output.text('next(): ' + $next.text());
+        } else {
+          $output.text('No next sibling found.');
+        }
+      });
+
+      $('#btn-parent').click(function () {
+        $('.child').removeClass('highlight');
+        const $parent = $('.child:first').parent();
+        $parent.addClass('highlight');
+        $output.text('parent(): ' + $parent.prop('tagName') + ' with ID: ' + $parent.attr('id'));
+      });
+
+      $('#btn-siblings').click(function () {
+        $('.child').removeClass('highlight');
+        const $siblings = $('.child:eq(1)').siblings();
+        $siblings.addClass('highlight');
+        $output.text('siblings(): Found ' + $siblings.length + ' siblings.');
+      });
+
+      $('#btn-children').click(function () {
+        $('.child').removeClass('highlight');
+        const $children = $('#parent-1').children();
+        $children.addClass('highlight');
+        $output.text('children(): ' + $children.length + ' child elements.');
+      });
+
+      $('#btn-closest').click(function () {
+        $('.child').removeClass('highlight');
+        const $closest = $('.child:last').closest('.parent');
+        $closest.addClass('highlight');
+        $output.text('closest(): Found parent container.');
+      });
+
+      $('#btn-filter').click(function () {
+        $('.child').removeClass('highlight');
+        const $even = $('.child').filter(function () {
+          return parseInt($(this).data('id')) % 2 === 0;
+        });
+        $even.addClass('highlight');
+        $output.text('filter(): Highlighted items with even IDs.');
+      });
+
+      $('#btn-each').click(function () {
+        let log = '';
+        $('.child').each(function (index) {
+          log += `[${index}] ${$(this).text()}\n`;
+        });
+        $output.text('each():\n' + log.trim());
+        $('.child').removeClass('highlight');
+      });
+
+      // ===== GET CONTENT =====
+      $(document).on('click', '.child', function () {
+        const htmlContent = $(this).html();
+        const textContent = $(this).text();
+        $contentOut.html(
+          '<strong>html():</strong> ' + htmlContent + '<br>' +
+          '<strong>text():</strong> ' + textContent
+        );
+        $(this).addClass('highlight');
+        $('.child').not(this).removeClass('highlight');
+      });
+    });
+  </script>
+</body>
+</html>
