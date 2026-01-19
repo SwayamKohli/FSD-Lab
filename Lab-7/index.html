@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lab 7: jQuery AJAX Methods</title>
+  <style>
+    :root {
+      --bg: #f8f6f2;
+      --text: #2c251f;
+      --primary: #5d4b3e;      /* Coffee brown */
+      --accent1: #a69483;      /* Taupe */
+      --accent2: #c9b9a8;      /* Sand */
+      --accent3: #7f9c7a;      /* Sage */
+      --light: #f0ece7;
+      --shadow: 0 3px 10px rgba(0,0,0,0.06);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 2rem;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.2rem;
+    }
+
+    h1 {
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .panel {
+      background: white;
+      border-radius: 8px;
+      padding: 1.3rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-title {
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .btn {
+      padding: 0.6rem 1.1rem;
+      background: var(--accent1);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .btn:hover { opacity: 0.9; }
+    .btn-primary { background: var(--primary); }
+    .btn-success { background: var(--accent3); }
+
+    .output {
+      background: var(--light);
+      padding: 1rem;
+      border-radius: 6px;
+      min-height: 60px;
+      font-family: monospace;
+      font-size: 0.95rem;
+      white-space: pre-wrap;
+    }
+
+    .load-target {
+      background: white;
+      border: 1px dashed var(--accent2);
+      padding: 1rem;
+      border-radius: 6px;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Lab 7: jQuery AJAX Methods</h1>
+      <p>Demonstrates <code>$.ajax()</code>, <code>$.get()</code>, <code>$.post()</code>, and <code>$.load()</code> using JSONPlaceholder.</p>
+    </header>
+
+    <!-- $.ajax() Panel -->
+    <div class="panel">
+      <div class="panel-title">$.ajax() — Full Configuration</div>
+      <div class="controls">
+        <button id="btn-ajax" class="btn btn-primary">Fetch Post #1 via $.ajax()</button>
+      </div>
+      <div class="output" id="output-ajax">Response will appear here...</div>
+    </div>
+
+    <!-- $.get() Panel -->
+    <div class="panel">
+      <div class="panel-title">$.get() — Shorthand GET</div>
+      <div class="controls">
+        <button id="btn-get" class="btn">Fetch User #1 via $.get()</button>
+      </div>
+      <div class="output" id="output-get">Response will appear here...</div>
+    </div>
+
+    <!-- $.post() Panel -->
+    <div class="panel">
+      <div class="panel-title">$.post() — Shorthand POST</div>
+      <div class="controls">
+        <button id="btn-post" class="btn btn-success">Create Fake Post via $.post()</button>
+      </div>
+      <div class="output" id="output-post">Response will appear here...</div>
+    </div>
+
+    <!-- $.load() Panel -->
+    <div class="panel">
+      <div class="panel-title">$.load() — Load HTML Fragment</div>
+      <div class="controls">
+        <button id="btn-load" class="btn">Load External Content via $.load()</button>
+      </div>
+      <div class="load-target" id="load-target">
+        Loaded content will replace this text.
+      </div>
+    </div>
+  </div>
+
+  <!-- jQuery 1.12.4 CDN -->
+  <script src="https://code.jquery.com/jquery-1.12.4.min.js"
+          integrity="sha256-ZosEbRLbNQzLpnKIkEdrPv7lOy9C27hHQ+Xp8a4MxAQ="
+          crossorigin="anonymous"></script>
+  
+  <script>
+    $(document).ready(function () {
+      const API_BASE = 'https://jsonplaceholder.typicode.com';
+
+      // 1. $.ajax()
+      $('#btn-ajax').click(function () {
+        $('#output-ajax').text('Loading...');
+        $.ajax({
+          url: API_BASE + '/posts/1',
+          method: 'GET',
+          dataType: 'json',
+          timeout: 5000,
+          success: function (data) {
+            $('#output-ajax').text(
+              `Title: ${data.title}\nBody: ${data.body}`
+            );
+          },
+          error: function () {
+            $('#output-ajax').text('Error: Failed to fetch post.');
+          }
+        });
+      });
+
+      // 2. $.get()
+      $('#btn-get').click(function () {
+        $('#output-get').text('Loading...');
+        $.get(API_BASE + '/users/1')
+          .done(function (data) {
+            $('#output-get').text(
+              `Name: ${data.name}\nEmail: ${data.email}\nCity: ${data.address.city}`
+            );
+          })
+          .fail(function () {
+            $('#output-get').text('Error: Failed to fetch user.');
+          });
+      });
+
+      // 3. $.post()
+      $('#btn-post').click(function () {
+        $('#output-post').text('Sending...');
+        $.post(API_BASE + '/posts', {
+          title: 'Lab 7 Demo',
+          body: 'This post was created using $.post() in jQuery.',
+          userId: 1
+        })
+          .done(function (data) {
+            $('#output-post').text(
+              `Created Post ID: ${data.id}\nTitle: ${data.title}`
+            );
+          })
+          .fail(function () {
+            $('#output-post').text('Error: Failed to create post.');
+          });
+      });
+
+      // 4. $.load()
+      $('#btn-load').click(function () {
+        $('#load-target').html('Loading...').load(
+          'https://jsonplaceholder.typicode.com/guide/', 
+          function(response, status, xhr) {
+            if (status === 'error') {
+              $('#load-target').html('Failed to load external content.');
+            }
+          }
+        );
+      });
+    });
+  </script>
+</body>
+</html>
